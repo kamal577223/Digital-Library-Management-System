@@ -1,0 +1,855 @@
+/* --- ADD THIS LINE AT THE VERY TOP --- */
+@import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap');
+
+/* --- 1. Global Setup & Responsiveness --- */
+:root {
+  --background-color: #e0e5ec;
+  --shadow-light: #ffffff;
+  --shadow-dark: #a3b1c6;
+  --text-color: #333;
+  --primary-color: #007bff;
+  --danger-color: #dc3545;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  /* This is our new background color! */
+  background-color: var(--background-color); 
+  color: var(--text-color);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* --- 2. Reusable 3D "Neumorphic" Components --- */
+
+.neumorphic-card {
+  background: var(--background-color);
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 9px 9px 16px var(--shadow-dark),
+              -9px -9px 16px var(--shadow-light);
+  margin-bottom: 20px;
+}
+
+.neumorphic-input {
+  width: 100%;
+  padding: 12px 20px;
+  margin: 8px 0;
+  display: inline-block;
+  border: none;
+  border-radius: 10px;
+  box-sizing: border-box; 
+  background-color: var(--background-color);
+  box-shadow: inset 5px 5px 10px var(--shadow-dark),
+              inset -5px -5px 10px var(--shadow-light);
+  color: var(--text-color);
+  font-size: 1rem;
+}
+
+.neumorphic-button {
+  padding: 12px 24px;
+  margin: 8px 0;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  background: var(--background-color);
+  box-shadow: 5px 5px 10px var(--shadow-dark),
+              -5px -5px 10px var(--shadow-light);
+  transition: all 0.2s ease-in-out;
+}
+
+.neumorphic-button:active {
+  box-shadow: inset 5px 5px 10px var(--shadow-dark),
+              inset -5px -5px 10px var(--shadow-light);
+  transform: scale(0.98);
+}
+
+.neumorphic-button:hover {
+  transform: translateY(-2px);
+}
+
+.neumorphic-button-primary {
+  color: var(--primary-color);
+}
+
+.neumorphic-button-danger {
+  color: var(--danger-color);
+}
+
+/* --- 3. Table Styling --- */
+.styled-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 25px 0;
+  font-size: 0.9em;
+  border-radius: 10px;
+  overflow: hidden; 
+  box-shadow: 5px 5px 10px var(--shadow-dark),
+              -5px -5px 10px var(--shadow-light);
+}
+
+.styled-table thead tr {
+  background-color: var(--primary-color);
+  color: #ffffff;
+  text-align: left;
+}
+
+.styled-table th,
+.styled-table td {
+  padding: 12px 15px;
+}
+
+.styled-table tbody tr {
+  border-bottom: 1px solid var(--shadow-dark);
+}
+
+.styled-table tbody tr:nth-of-type(even) {
+  background-color: #f3f3f3;
+}
+.styled-table tbody tr:last-of-type {
+  border-bottom: 2px solid var(--primary-color);
+}
+
+/* --- 4. Responsive Media Query (Combined) --- */
+@media (max-width: 768px) {
+  .container {
+    padding: 10px;
+  }
+  
+  .neumorphic-card {
+    padding: 20px;
+  }
+
+  .styled-table {
+    display: block;
+    overflow-x: auto; 
+  }
+
+  .hero-content h1 {
+    font-size: 2.5rem;
+  }
+  .features-grid {
+    grid-template-columns: 1fr; /* Stack features on mobile */
+  }
+  .footer-content {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .how-it-works-grid {
+    grid-template-columns: 1fr;
+  }
+  .testimonials-grid {
+    grid-template-columns: 1fr;
+  }
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+  .sketchy-search-container .search-results-dropdown {
+    width: 100%;
+  }
+}
+
+/* --- 5. Landing Page Styles --- */
+.hero-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 20px;
+  text-align: center;
+  min-height: 80vh; 
+  position: relative; 
+  overflow: hidden; 
+  color: #ffffff; 
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+}
+
+.hero-content h1 {
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: #ffffff; 
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.7); 
+}
+
+.hero-content p {
+  font-size: 1.25rem;
+  color: #f0f0f0; 
+  max-width: 600px;
+  margin: 0 auto 30px;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.7); 
+}
+
+.hero-button-primary,
+.hero-button-secondary {
+  padding: 12px 24px;
+  margin: 0 10px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.hero-button-primary {
+  background-color: var(--primary-color);
+  color: white;
+  box-shadow: 0 4px 14px 0 rgba(0, 123, 255, 0.39);
+}
+
+.hero-button-primary:hover {
+  background-color: #0056b3;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px 0 rgba(0, 123, 255, 0.3);
+}
+
+.hero-button-secondary {
+  background-color: transparent;
+  color: var(--primary-color);
+  border: 2px solid var(--primary-color);
+}
+
+.hero-button-secondary:hover {
+  background-color: var(--primary-color);
+  color: white;
+  transform: translateY(-2px);
+}
+
+.features-section {
+  padding: 80px 20px;
+  text-align: center;
+  background-color: #ffffff;
+}
+
+.features-section h2 {
+  font-size: 2.5rem;
+  margin-bottom: 50px;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.feature-card {
+  background: #f9f9f9;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+}
+
+.feature-card h3 {
+  font-size: 1.5rem;
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+/* --- 6. Footer Styles --- */
+.footer-container {
+  background-color: #333;
+  color: #aaa;
+  padding: 40px 20px;
+  flex-shrink: 0; /* Sticky footer part */
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-socials a {
+  color: #aaa;
+  margin-left: 20px;
+  transition: color 0.3s ease;
+}
+
+.footer-socials a:hover {
+  color: #ffffff;
+}
+
+/* --- 7. Form Layout Fixes --- */
+.neumorphic-card label {
+  display: block;
+  margin-top: 15px;
+  margin-bottom: 5px;
+  font-weight: 500;
+  color: #333;
+}
+
+.neumorphic-card button {
+  width: 100%;
+  box-sizing: border-box; 
+}
+
+/* --- 8. Sticky Footer Layout --- */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* Make sure it's at least the full screen height */
+}
+
+.main-content {
+  flex-grow: 1; /* This makes the content area grow to push the footer down */
+}
+
+/* --- 9. Video Background Styles --- */
+#hero-video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  z-index: 1;
+  object-fit: cover; /* This makes the video cover the area */
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.4); /* Dark overlay */
+  z-index: 2;
+}
+
+/* --- 10. "How It Works" Section --- */
+.how-it-works-section {
+  padding: 80px 20px;
+  background-color: #ffffff; /* White background to separate it */
+  text-align: center;
+}
+
+.how-it-works-section h2 {
+  font-size: 2.5rem;
+  margin-bottom: 50px;
+}
+
+.how-it-works-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.step-card {
+  text-align: center;
+}
+
+.step-card .icon-wrapper {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background-color: var(--background-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  box-shadow: 5px 5px 10px var(--shadow-dark),
+              -5px -5px 10px var(--shadow-light);
+  color: var(--primary-color);
+}
+
+.step-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+/* --- 11. "Testimonials" Section (WITH PRODUCT IMAGE) --- */
+/* (THIS IS THE UPDATED BLOCK) */
+.testimonials-section {
+  padding: 80px 20px;
+  background-color: var(--background-color); /* Light blue background */
+  text-align: center;
+}
+
+.testimonials-section h2 {
+  font-size: 2.5rem;
+  margin-bottom: 50px;
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.testimonial-card {
+  background: var(--background-color);
+  border-radius: 20px;
+  padding: 0; /* Let the image touch the edges */
+  box-shadow: 9px 9px 16px var(--shadow-dark),
+              -9px -9px 16px var(--shadow-light);
+  overflow: hidden; /* To round the image corners */
+}
+
+.testimonial-book-cover img {
+  width: 100%;
+  height: 180px; /* You can adjust this height */
+  object-fit: cover;
+  display: block;
+}
+
+.testimonial-review-body {
+  display: flex; /* This is the old flex layout */
+  align-items: flex-start;
+  gap: 20px;
+  padding: 30px; /* This was the card's original padding */
+  text-align: left;
+}
+
+.testimonial-avatar img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%; /* Makes it a circle */
+  object-fit: cover;
+  border: 3px solid var(--background-color);
+  box-shadow: 2px 2px 5px var(--shadow-dark),
+              -2px -2px 5px var(--shadow-light);
+}
+
+.testimonial-content {
+  flex: 1; /* Makes the text content take the remaining space */
+}
+
+.testimonial-card .stars {
+  color: #f39c12; /* Gold color for stars */
+  margin-bottom: 10px;
+}
+
+.testimonial-card p.quote {
+  font-style: italic;
+  font-size: 1.1rem;
+  margin-top: 0;
+  margin-bottom: 15px;
+}
+
+.testimonial-card p.author {
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+
+/* --- 12. "Call to Action" (CTA) Section --- */
+.cta-section {
+  padding: 80px 20px;
+  text-align: center;
+  /* Use the same gradient as the hero for consistency */
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+.cta-section h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 30px;
+  color: #1a253c;
+}
+
+/* --- 13. Stats Section --- */
+.stats-section {
+  padding: 60px 20px;
+  /* Darker background to stand out */
+  background: #2c3e50; 
+  color: #ecf0f1;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.stat-number {
+  font-size: 3rem;
+  font-weight: 700;
+  /* This ensures the number has space to animate without shaking */
+  min-height: 50px; 
+}
+
+.stat-label {
+  font-size: 1.1rem;
+  color: #bdc3c7; /* Lighter text color */
+}
+
+
+/* --- 14. FAQ Section --- */
+.faq-section {
+  padding: 80px 20px;
+  background-color: #ffffff; /* White background */
+}
+
+.faq-section h2 {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 50px;
+}
+
+.faq-container {
+  max-width: 800px; /* Make it a bit narrower for readability */
+  margin: 0 auto;
+}
+
+.faq-item {
+  /* Use the neumorphic style for the item container */
+  background: var(--background-color);
+  border-radius: 15px;
+  box-shadow: 5px 5px 10px var(--shadow-dark),
+              -5px -5px 10px var(--shadow-light);
+  margin-bottom: 20px;
+  overflow: hidden; /* Important for the animation */
+}
+
+.faq-question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 25px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--text-color);
+}
+
+.faq-answer {
+  overflow: hidden; /* Ensures smooth collapse */
+}
+
+.faq-answer p {
+  padding: 0 25px 20px; /* Padding for the answer */
+  margin: 0;
+  line-height: 1.6;
+  color: #333;
+}
+
+/* --- 15. Sketchy Search Bar Styles --- */
+.sketchy-search-container {
+  display: flex;
+  align-items: center;
+  gap: 15px; /* Space between input and button */
+  margin-top: 20px; /* Adjust as needed */
+  position: relative; /* For the dropdown */
+}
+
+.sketchy-input-wrapper {
+  position: relative;
+  flex-grow: 1; /* Allows the input to take available space */
+}
+
+.sketchy-input {
+  width: 100%;
+  padding: 12px 15px;
+  border: none; /* Remove default border */
+  background: var(--background-color);
+  border-radius: 8px;
+  box-shadow: inset 2px 2px 5px var(--shadow-dark),
+              inset -2px -2px 5px var(--shadow-light);
+  font-size: 1.1rem;
+  font-family: 'Permanent Marker', cursive; /* A sketchy font! */
+  color: var(--text-color);
+  outline: none;
+  transition: all 0.2s ease-in-out;
+  box-sizing: border-box; /* Include padding in width */
+}
+
+.sketchy-input-wrapper::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  border: 2px solid var(--text-color); /* Dark border */
+  border-radius: 12px;
+  transform: rotate(-1deg) scale(1.01);
+  transition: all 0.2s ease-in-out;
+  pointer-events: none; /* Don't block interactions with the input */
+  z-index: 1; 
+}
+
+.sketchy-input:focus + .sketchy-input-wrapper::before {
+  transform: rotate(1deg) scale(1.00); /* Animate on focus */
+}
+
+
+.sketchy-button {
+  padding: 12px 25px;
+  border: none;
+  background-color: var(--background-color); /* Match background */
+  box-shadow: 4px 4px 8px var(--shadow-dark),
+              -4px -4px 8px var(--shadow-light);
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  font-family: 'Permanent Marker', cursive; /* Sketchy font */
+  color: var(--primary-color); /* Primary color for text */
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s ease-in-out;
+  outline: none;
+  flex-shrink: 0; /* Prevent button from shrinking */
+}
+
+.sketchy-button::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  border: 2px solid var(--primary-color); /* Primary color border */
+  border-radius: 12px;
+  transform: rotate(2deg) scale(1.02);
+  transition: all 0.2s ease-in-out;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.sketchy-button:active {
+  box-shadow: inset 3px 3px 6px var(--shadow-dark),
+              inset -3px -3px 6px var(--shadow-light);
+  transform: scale(0.98);
+}
+
+.sketchy-button:active::before {
+    transform: rotate(0deg) scale(0.99);
+}
+
+.sketchy-clear-button {
+  padding: 12px 15px; /* Smaller padding */
+  border: none;
+  background-color: var(--background-color);
+  box-shadow: 4px 4px 8px var(--shadow-dark),
+              -4px -4px 8px var(--shadow-light);
+  border-radius: 8px;
+  font-size: 1.0rem; /* Slightly smaller font */
+  font-weight: normal;
+  font-family: 'Permanent Marker', cursive;
+  color: var(--danger-color); /* Danger color for text */
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s ease-in-out;
+  outline: none;
+  flex-shrink: 0; /* Prevent button from shrinking */
+}
+
+.sketchy-clear-button::before {
+  content: '';
+  position: absolute;
+  top: -3px; /* Smaller border offset */
+  left: -3px;
+  right: -3px;
+  bottom: -3px;
+  border: 1.5px solid var(--danger-color); /* Danger color border */
+  border-radius: 10px;
+  transform: rotate(-1deg) scale(1.01);
+  transition: all 0.2s ease-in-out;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.sketchy-clear-button:active {
+  box-shadow: inset 3px 3px 6px var(--shadow-dark),
+              inset -3px -3px 6px var(--shadow-light);
+  transform: scale(0.97);
+}
+.sketchy-clear-button:active::before {
+    transform: rotate(0deg) scale(0.98);
+}
+
+/* --- 16. Live Search Dropdown (Repositioned) --- */
+/* (This replaces the old .search-results-dropdown styles) */
+.sketchy-search-container .search-results-dropdown {
+    position: absolute;
+    top: 100%; /* Position it right below the search container */
+    left: 0;
+    right: 0;
+    /* Adjust width to match the input wrapper */
+    width: calc(100% - 220px); /* Adjusted for buttons */
+    background: var(--background-color);
+    border-radius: 10px;
+    box-shadow: 9px 9px 16px var(--shadow-dark),
+                -9px -9px 16px var(--shadow-light);
+    margin-top: 15px; /* Add some space from the input */
+    overflow: hidden;
+    z-index: 100;
+}
+
+/* (The rest of the search-result-item styles are the same) */
+.search-result-item {
+    padding: 12px 20px;
+    cursor: pointer;
+    border-bottom: 1px solid rgba(163, 177, 198, 0.3);
+}
+
+.search-result-item:last-child {
+    border-bottom: none;
+}
+
+.search-result-item:hover {
+    background: #cdd9e8; /* A light blue hover */
+}
+
+.search-item-title {
+    display: block;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.search-item-author {
+    display: block;
+    font-size: 0.9em;
+    color: #555;
+}
+
+/* --- 17. Animated Navbar Styles --- */
+.navbar-base {
+  /* This positions it over all content */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  
+  /* Base layout */
+  padding: 15px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box; /* Ensures padding doesn't break width */
+  
+  /* The animation! */
+  transition: background-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+/* --- STATE 1: Transparent (at top of landing page) --- */
+.navbar-transparent {
+  background-color: transparent;
+  box-shadow: none;
+}
+.navbar-transparent .nav-link,
+.navbar-transparent .nav-logo,
+.navbar-transparent .nav-user-greeting {
+  color: #ffffff; /* White text for over the video */
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.5); /* Shadow for readability */
+}
+
+/* --- STATE 2: Scrolled (scrolled on landing page) --- */
+.navbar-scrolled {
+  /* Use the light neumorphic color */
+  background-color: var(--background-color); 
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+.navbar-scrolled .nav-link,
+.navbar-scrolled .nav-logo,
+.navbar-scrolled .nav-user-greeting {
+  color: #333; /* Dark text for light background */
+}
+
+/* --- STATE 3: Solid (for inside the app) --- */
+.navbar-solid {
+  background-color: #333;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  /* This is not a fixed-position bar, it scrolls with the page */
+  position: relative; 
+}
+.navbar-solid .nav-link,
+.navbar-solid .nav-logo,
+.navbar-solid .nav-user-greeting {
+  color: #eee; /* Light text for dark background */
+}
+
+
+/* --- Link & Button Styles --- */
+.nav-logo {
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.nav-link {
+  margin: 0 15px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.nav-link:hover {
+  color: var(--primary-color) !important; /* Force hover color */
+}
+
+/* Re-style buttons to look good */
+.nav-button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.nav-button-primary {
+  background-color: var(--primary-color);
+  color: white !important;
+  text-shadow: none !important;
+}
+.nav-button-primary:hover {
+  background-color: #0056b3;
+  transform: translateY(-1px);
+}
+
+.nav-button-secondary {
+  background-color: transparent;
+  color: white; /* Will be overridden by parent state */
+  border: 2px solid var(--primary-color);
+}
+.navbar-scrolled .nav-button-secondary {
+  color: var(--primary-color) !important;
+}
+.nav-button-secondary:hover {
+  background-color: var(--primary-color);
+  color: white !important;
+  text-shadow: none !important;
+}
+
+.nav-logout-button {
+  background-color: #f44336;
+  color: white !important;
+}
+
